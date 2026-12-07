@@ -373,7 +373,7 @@ hero.addEventListener('pointerleave',()=>{mx=my=-9999});
 const ro=new ResizeObserver(size);ro.observe(cv);size();
 if(!still){
  const order=['companions','teams','voice'];let turn=0;
- setInterval(()=>{if(on&&!document.hidden)mode=order[turn++%3]},4500);
+ setInterval(()=>{if(on&&!document.hidden)mode=order[turn++%3]},2000);
  const seen=new IntersectionObserver(e=>{on=e[e.length-1].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop)});
  seen.observe(hero);
 }
