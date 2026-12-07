@@ -335,7 +335,7 @@ const rnd=i=>{const v=Math.sin(i*127.1+3.7)*43758.5453;return v-Math.floor(v)};
 const ball=(k,n)=>{const y=1-2*(k+.5)/n,r=Math.sqrt(1-y*y);return [Math.cos(k*GA)*r,y,Math.sin(k*GA)*r]};
 // The first third of the dots is the AI (coral). The rest are people (blue).
 const shapes={
- all:(i,t)=>{const p=ball(i,N),w=1+.07*Math.sin(p[0]*5+t*1.4)*Math.cos(p[1]*4-t);return p.map(v=>v*w)},
+ all:(i,t)=>{const p=ball(i,N),w=1+(innerWidth<=640?0:.07)*Math.sin(p[0]*5+t*1.4)*Math.cos(p[1]*4-t);return p.map(v=>v*w)},
  teams:(i,t)=>{const k=Math.floor(i/T),p=ball(i%T,T),a=-Math.PI/2+Math.min(k,2)*2.0944,d=k?.7:.7-.25*(1+Math.sin(t*1.3));return [p[0]*.4+Math.cos(a)*d,p[1]*.4+Math.sin(a)*d,p[2]*.4]},
  companions:(i,t)=>{if(i>=T){const p=ball(i-T,N-T);return [p[0]*.62-.6,p[1]*.62,p[2]*.62]}
   const m=Math.floor(T*.78);if(i<m){const p=ball(i,m);return [p[0]*.5+.62,p[1]*.5,p[2]*.5]}
